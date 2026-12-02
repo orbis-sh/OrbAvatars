@@ -1,0 +1,15 @@
+{
+  "Group": "Orbis",
+  "Name": "OrbAvatars",
+  "Version": "${project.version}",
+  "Description": "Multi-avatar system for Hytale servers.",
+  "Authors": [{"Name": "Orbis", "Url": "https://orbis.sh"}],
+  "ServerVersion": "*",
+  "Dependencies": {
+    "Orbis:OrbWardrobe": "*"
+  },
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true,
+  "Main": "sh.orbis.orbavatars.OrbAvatarsPlugin"
+}

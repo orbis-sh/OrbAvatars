@@ -1,0 +1,204 @@
+$C = "../Common.ui";
+
+$C.@DecoratedContainer #SelectionPanel {
+  Anchor: (Left: 28, Width: 350, Height: 600);
+
+  #Title {
+    Group { $C.@Title { @Text = "YOUR AVATARS"; } }
+  }
+
+  #Content {
+    LayoutMode: Top;
+
+    Label #Subtitle {
+      Anchor: (Height: 48, Bottom: 12);
+      Style: (FontSize: 16, TextColor: #96a9be, Wrap: true, VerticalAlignment: Center);
+    }
+
+    Label #EmptyList {
+      Text: "No avatars yet. Create your first avatar to begin.";
+      Anchor: (Height: 80);
+      Style: (FontSize: 16, TextColor: #96a9be, Wrap: true);
+    }
+    Group #AvatarList {
+      FlexWeight: 1;
+      Anchor: (Bottom: 12);
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    }
+
+    Group #SelectedDetails {
+      Visible: false;
+      Anchor: (Height: 84, Bottom: 12);
+      LayoutMode: Top;
+      Label {
+        Text: "SELECTED AVATAR";
+        Anchor: (Height: 26, Bottom: 6);
+        Style: $C.@SubtitleStyle;
+      }
+      Label #SelectedName {
+        Anchor: (Height: 40);
+        Style: (FontSize: 24, RenderBold: true, TextColor: #e8c88e, ShrinkTextToFit: true);
+      }
+    }
+
+    Label #Status {
+      Anchor: (Height: 40, Bottom: 8);
+      Style: (FontSize: 14, TextColor: #e8bc78, Wrap: true);
+    }
+
+    $C.@SecondaryTextButton #WardrobeButton {
+      @Text = "WARDROBE";
+      @Anchor = (Bottom: 8);
+    }
+    $C.@SecondaryTextButton #NewAvatar {
+      @Text = "CREATE NEW AVATAR";
+      @Anchor = (Bottom: 8);
+    }
+    $C.@TextButton #Play { @Text = "PLAY"; Disabled: true; }
+  }
+}
+
+$C.@DecoratedContainer #WardrobePanel {
+  @CloseButton = true;
+  Visible: false;
+  Anchor: (Right: 28, Width: 452, Height: 640);
+
+  #Title {
+    Group { $C.@Title { @Text = "WARDROBE"; } }
+  }
+
+  #Content {
+    LayoutMode: Top;
+
+    Group #WardrobeTabsTop {
+      Anchor: (Height: 34, Bottom: 4);
+      LayoutMode: Left;
+    }
+    Group #WardrobeTabsBottom {
+      Anchor: (Height: 34, Bottom: 10);
+      LayoutMode: Left;
+    }
+
+    Group {
+      Anchor: (Height: 24, Bottom: 6);
+      LayoutMode: Left;
+
+      Label #WardrobeCategoryTitle {
+        FlexWeight: 1;
+        Text: "TOPS";
+        Style: (FontSize: 15, RenderBold: true, RenderUppercase: true, TextColor: #e8c88e, VerticalAlignment: Center);
+      }
+      Label #WardrobeCount {
+        Anchor: (Width: 90);
+        Text: "0 items";
+        Style: (FontSize: 13, TextColor: #96a9be, HorizontalAlignment: End, VerticalAlignment: Center);
+      }
+    }
+
+    Group {
+      FlexWeight: 1;
+      Anchor: (Bottom: 10);
+      Background: #0c1521(0.7);
+      Padding: (Left: 8, Top: 8, Right: 4, Bottom: 4);
+
+      Group {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        FlexWeight: 1;
+
+        Group #WardrobeGrid {
+          LayoutMode: LeftCenterWrap;
+        }
+      }
+    }
+
+    Group #WardrobeDetail {
+      LayoutMode: Top;
+
+      Label #WardrobeSelectedName {
+        Anchor: (Height: 24, Bottom: 6);
+        Text: "None equipped";
+        Style: (FontSize: 15, RenderBold: true, TextColor: #c5dfef, VerticalAlignment: Center, ShrinkTextToFit: true);
+      }
+
+      Group #WardrobeStylesRow {
+        Visible: false;
+        Anchor: (Height: 54, Bottom: 6);
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+        Group #WardrobeStyles {
+          LayoutMode: LeftCenterWrap;
+        }
+      }
+
+      Group {
+        Anchor: (Height: 70);
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+        Group #WardrobeColors {
+          LayoutMode: LeftCenterWrap;
+        }
+      }
+    }
+  }
+}
+
+Group #CreateOverlay {
+  Visible: false;
+  Background: #000000(0.45);
+
+  $C.@DecoratedContainer #CreateDialog {
+    @CloseButton = true;
+    Anchor: (Width: 500, Height: 400);
+
+    #Title {
+      Group { $C.@Title { @Text = "CREATE AN AVATAR"; } }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Label {
+        Text: "Give your new avatar a name.";
+        Anchor: (Height: 32, Bottom: 12);
+        Style: (FontSize: 16, TextColor: #96a9be);
+      }
+      Label {
+        Text: "AVATAR NAME";
+        Anchor: (Height: 26, Bottom: 6);
+        Style: $C.@SubtitleStyle;
+      }
+      $C.@TextField #Name {
+        @Anchor = (Bottom: 8);
+        PlaceholderText: "Enter a name";
+        MaxLength: 24;
+      }
+      Label {
+        Text: "1-24 characters. This does not change your account name.";
+        Anchor: (Height: 36, Bottom: 12);
+        Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+      }
+      Label {
+        Text: "Your avatar will start with your account appearance.";
+        Anchor: (Height: 40);
+        Style: (FontSize: 15, TextColor: #b7cedd, Wrap: true);
+      }
+      Label #CreateStatus {
+        FlexWeight: 1;
+        Anchor: (Bottom: 12);
+        Style: (FontSize: 14, TextColor: #e8bc78, Wrap: true);
+      }
+      Group {
+        Anchor: (Height: 44);
+        LayoutMode: Left;
+        $C.@SecondaryTextButton #CancelCreate {
+          @Text = "CANCEL";
+          @Anchor = (Width: 140, Right: 12);
+        }
+        $C.@TextButton #Create { @Text = "CREATE AVATAR"; FlexWeight: 1; }
+      }
+    }
+  }
+}

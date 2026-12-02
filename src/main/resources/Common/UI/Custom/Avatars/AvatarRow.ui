@@ -1,0 +1,15 @@
+$C = "../Common.ui";
+
+Group {
+  Anchor: (Height: 48, Bottom: 8);
+  LayoutMode: Left;
+  Group {
+    Anchor: (Width: 3, Right: 5);
+    Group #Highlight { Background: #e8a93b; Visible: false; }
+  }
+  $C.@SecondaryTextButton #Select {
+    @Text = "";
+    @Anchor = (Height: 48);
+    FlexWeight: 1;
+  }
+}
